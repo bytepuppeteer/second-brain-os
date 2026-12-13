@@ -3,7 +3,7 @@ type: decision
 status: accepted
 created: 2026-12-13
 description: "볼트의 노트 종류(type), 속성, 관계, 허용값의 정본. 바꿀 때는 version을 올리고 변경 이력에 이유를 적는다."
-version: 1.2.1
+version: 1.3.0
 ---
 
 # 온톨로지 v1.2.1
@@ -47,6 +47,7 @@ version: 1.2.1
 | 속성 | 허용값 |
 |---|---|
 | `status` (decision 외) | `idea` → `draft` → `active` → `done` → `archived` |
+| `status` (content, `medium: post`) | `idea` 개요만 / `draft` 본문 작성 중 / `active` 검토 끝, 발행 대기 / `done` 발행됨 (ADR-0006) |
 | `status` (decision) | `proposed` / `accepted` / `superseded` |
 | `medium` (source) | `lecture` / `book` / `article` / `video` / `paper` / `web` / `report`(조사 보고서) / `mixed`(출처가 여럿이거나 불명) |
 | `medium` (content) | `chapter` / `script` / `post` / `resume` / `page` |
@@ -81,3 +82,4 @@ version: 1.2.1
 - 1.1.0 (2026-12-13): 기존 볼트 이전에 맞춰 type `prompt`, medium `report`·`mixed`, 도서 선택 속성 추가 (ADR-0002).
 - 1.2.0 (2026-12-13): LLM Wiki 운영을 위해 wiki 필수 속성 `kind`와 위키 이름 규칙 추가 (ADR-0003).
 - 1.2.1 (2026-12-13): weekly 템플릿 추가 (ADR-0004).
+- 1.3.0 (2026-12-13): 글(`medium: post`)의 status 단계 뜻 추가 (ADR-0006).

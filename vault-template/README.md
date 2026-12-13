@@ -15,7 +15,7 @@
 
 - 규칙의 정본: `90_System/ontology.md` (노트 종류 10개, 공통 필수 속성 2개)
 - 템플릿 8개: `90_System/templates/` (옵시디언 기본 '템플릿' 기능만 사용, 커뮤니티 플러그인 없음)
-- 설계 이유: `90_System/decisions/` (ADR-0001 볼트 구조, ADR-0003 LLM Wiki 운영, ADR-0004 작업 기록과 주간 회고, ADR-0005 모바일 동기화와 원격 AI)
+- 설계 이유: `90_System/decisions/` (ADR-0001 볼트 구조, ADR-0003 LLM Wiki 운영, ADR-0004 작업 기록과 주간 회고, ADR-0005 모바일 동기화와 원격 AI, ADR-0006 글쓰기 파이프라인)
 
 ## LLM Wiki 명령 (Claude Code)
 | 명령 | 하는 일 |
@@ -28,6 +28,13 @@
 - Claude Code 훅이 AI 작업을 `90_System/logs/`에 자동 기록합니다(프롬프트는 길이만, 파일 내용 없음, 비밀값 가림). 로그 원본은 `.gitignore`로 Git에서 빠집니다.
 - `/weekly-review [YYYY-Www]`: 일일 노트·위키 기록·커밋·AI 로그를 모아 `50_Journal/weekly/`에 회고 초안을 씁니다. 숫자는 `python 90_System/scripts/weekly_stats.py`, 비용은 `python 90_System/tools/report/cost_report.py --days 7`(가격은 `90_System/agentkit/pricing.json`에 채움).
 - Windows에서 `python3` 명령이 없으면 `.claude/settings.json`의 hooks 명령을 `python`으로 바꿉니다.
+
+## 글쓰기 (공개 글 한 편)
+1. `40_Projects/연재-<이름>/` 폴더와 같은 이름의 허브 노트(`type: project`)를 만듭니다.
+2. `/post-outline <주제>`: 기획서 질문 → 볼트에서 근거 검색 → 글 노트(`type: content`, `medium: post`)에 개요만 만듭니다. `## 본문`은 비워 둡니다.
+3. `## 본문`을 직접 쓰고 `status: draft`로 바꿉니다.
+4. `/post-review <글>`: 구조·명료성·문체·사실·교정·검색 노출·개인정보 순으로 점검하고, 고른 수정만 반영합니다. 발행 준비를 고르면 네이버 요약을 붙이고 `status: active`가 됩니다.
+5. 개인정보 검사만 따로: `python 90_System/scripts/publish_check.py "<글>"`. 실명·사용자 이름 같은 단어는 `90_System/publish_blocklist.txt`(한 줄에 하나, 공개 저장소에는 올리지 마세요)에 적습니다.
 
 ## 모바일 (Syncthing + Remote Control)
 1. 컴퓨터의 Syncthing에서 볼트 폴더를 추가합니다. `.stignore`가 `.stignore-shared`를 불러오므로 `.git`, AI 로그 원본, 작업 화면 파일은 보내지 않습니다. 파일 버전 관리(휴지통 방식)를 켜 둡니다.

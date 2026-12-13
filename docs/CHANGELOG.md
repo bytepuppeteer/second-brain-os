@@ -2,6 +2,7 @@
 
 ## Unreleased
 Added
+- `/post-outline`, `/post-review` skills and `90_System/scripts/publish_check.py` (personal-data check before publishing); `ADR-0006`; README 글쓰기 section; ontology 1.3.0 (post status meanings).
 - `vault-template/.stignore-shared` + `.stignore`: Syncthing ignore rules (no `.git`, AI raw logs or workspace files on phones); `ADR-0005`; README 모바일 section (Syncthing, Remote Control).
 
 Fixes
