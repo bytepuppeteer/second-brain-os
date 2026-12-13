@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.4.1 — 2026-12-13 (Windows line endings)
+Fixes
+- `agentkit.py build` wrote generated files with CRLF on Windows, so `check` reported 30 false drifts. All writes now go through `write_lf()` (UTF-8, LF on every OS; Python 3.9 compatible).
+- `.gitattributes`: `* text=auto eol=lf`, so Windows clones (`core.autocrlf=true`) also check out LF and `check` passes there.
+
 ## 0.4.0 — 2026-12-13 (vault template, public release)
 Added
 - `vault-template/`: Obsidian vault skeleton (folders 00–90, `AGENTS.md`/`CLAUDE.md`, permission settings that block `10_Sources` writes and a private vault outside the folder, ontology v1.0.0, 8 core-plugin templates, sample ADR).

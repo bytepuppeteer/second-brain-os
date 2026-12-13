@@ -1,2 +1,3 @@
-# Auto detect text files and perform LF normalization
-* text=auto
+# Text files use LF in the repo and in every checkout (also on Windows with core.autocrlf=true),
+# so files rebuilt by tools/agentkit.py match the checked-out generated files byte for byte.
+* text=auto eol=lf
