@@ -22,3 +22,9 @@ CLAUDE.local.md
 # Python: 검사 스크립트 실행 시 생기는 캐시
 __pycache__/
 *.pyc
+
+# 자동 작업 로그 원본: 노트북에만 둔다 (ADR-0004)
+90_System/logs/*.jsonl
+90_System/logs/raw/
+90_System/logs/reports/
+*.sqlite

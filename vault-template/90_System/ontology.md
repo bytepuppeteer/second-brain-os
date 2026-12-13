@@ -3,10 +3,10 @@ type: decision
 status: accepted
 created: 2026-12-13
 description: "볼트의 노트 종류(type), 속성, 관계, 허용값의 정본. 바꿀 때는 version을 올리고 변경 이력에 이유를 적는다."
-version: 1.2.0
+version: 1.2.1
 ---
 
-# 온톨로지 v1.2.0
+# 온톨로지 v1.2.1
 
 이 파일이 속성 규칙의 **정본**입니다. 템플릿, AI 규칙, 검사 스크립트가 이 파일과 다르면 이 파일이 맞습니다.
 
@@ -36,7 +36,7 @@ version: 1.2.0
 | `project` | 결과물 프로젝트 허브 (도서, 강의, 이력서, 홈페이지) | `40_Projects/<프로젝트>/` | `status` | project |
 | `content` | 결과물 조각 (장, 강의안, 글, 이력서 항목) | `40_Projects/<프로젝트>/` | `up`, `status`, `author` | content |
 | `daily` | 일일 기록 | `50_Journal/daily` | - | daily |
-| `weekly` | 주간 회고 | `50_Journal/weekly` | - | (7단계에서 추가) |
+| `weekly` | 주간 회고 | `50_Journal/weekly` | - | weekly |
 | `decision` | 결정 기록(ADR), 시스템 규칙 문서 | `90_System/decisions` | `status` | decision |
 | `prompt` | 다시 쓰는 프롬프트 원본 | `90_System/prompts` | - | - |
 
@@ -80,3 +80,4 @@ version: 1.2.0
 - 1.0.0 (2026-12-13): 최초 작성. 기존 볼트의 `uid`, `updated`는 폐지(이름·Git 이력으로 대체).
 - 1.1.0 (2026-12-13): 기존 볼트 이전에 맞춰 type `prompt`, medium `report`·`mixed`, 도서 선택 속성 추가 (ADR-0002).
 - 1.2.0 (2026-12-13): LLM Wiki 운영을 위해 wiki 필수 속성 `kind`와 위키 이름 규칙 추가 (ADR-0003).
+- 1.2.1 (2026-12-13): weekly 템플릿 추가 (ADR-0004).

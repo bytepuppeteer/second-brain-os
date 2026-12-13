@@ -30,5 +30,16 @@
       "Bash(git push --force*)",
       "Bash(git reset --hard*)"
     ]
+  },
+  "env": {
+    "AGENT_LOG_DIR": "90_System/logs"
+  },
+  "hooks": {
+    "PostToolUse": [{"matcher": "*", "hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PROJECT_DIR}/90_System/tools/hooks/log_event.py\" --tool claude", "timeout": 10}]}],
+    "PostToolUseFailure": [{"matcher": "*", "hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PROJECT_DIR}/90_System/tools/hooks/log_event.py\" --tool claude", "timeout": 10}]}],
+    "UserPromptSubmit": [{"hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PROJECT_DIR}/90_System/tools/hooks/log_event.py\" --tool claude", "timeout": 10}]}],
+    "SubagentStop": [{"hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PROJECT_DIR}/90_System/tools/hooks/log_event.py\" --tool claude", "timeout": 10}]}],
+    "Stop": [{"hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PROJECT_DIR}/90_System/tools/hooks/log_event.py\" --tool claude", "timeout": 10}]}],
+    "SessionEnd": [{"hooks": [{"type": "command", "command": "python3 \"${CLAUDE_PROJECT_DIR}/90_System/tools/hooks/log_event.py\" --tool claude --harvest-usage", "timeout": 30}]}]
   }
 }

@@ -15,7 +15,7 @@
 
 - 규칙의 정본: `90_System/ontology.md` (노트 종류 10개, 공통 필수 속성 2개)
 - 템플릿 8개: `90_System/templates/` (옵시디언 기본 '템플릿' 기능만 사용, 커뮤니티 플러그인 없음)
-- 설계 이유: `90_System/decisions/` (ADR-0001 볼트 구조, ADR-0003 LLM Wiki 운영)
+- 설계 이유: `90_System/decisions/` (ADR-0001 볼트 구조, ADR-0003 LLM Wiki 운영, ADR-0004 작업 기록과 주간 회고)
 
 ## LLM Wiki 명령 (Claude Code)
 | 명령 | 하는 일 |
@@ -23,6 +23,11 @@
 | `/wiki-ingest <10_Sources 안의 파일·폴더>` | 원본을 읽어 `30_Wiki`에 요약·개념 페이지를 만들고 `index.md`·`log.md` 갱신 (한 번에 원본 10개 이하) |
 | `/wiki-query <질문>` | 위키를 근거로 답하고, 고르면 답변을 위키 페이지로 저장 |
 | `/wiki-lint` | 고아 페이지·목차 누락·깨진 근거·바뀐 원본·모순을 찾아 보고, 고른 것만 수정 |
+
+## 작업 기록과 주간 회고
+- Claude Code 훅이 AI 작업을 `90_System/logs/`에 자동 기록합니다(프롬프트는 길이만, 파일 내용 없음, 비밀값 가림). 로그 원본은 `.gitignore`로 Git에서 빠집니다.
+- `/weekly-review [YYYY-Www]`: 일일 노트·위키 기록·커밋·AI 로그를 모아 `50_Journal/weekly/`에 회고 초안을 씁니다. 숫자는 `python 90_System/scripts/weekly_stats.py`, 비용은 `python 90_System/tools/report/cost_report.py --days 7`(가격은 `90_System/agentkit/pricing.json`에 채움).
+- Windows에서 `python3` 명령이 없으면 `.claude/settings.json`의 hooks 명령을 `python`으로 바꿉니다.
 
 검사 스크립트(Python 3.9+, 표준 라이브러리만): `python 90_System/scripts/check_vault.py`(온톨로지 규칙), `python 90_System/scripts/wiki_lint.py`(위키 구조).
 
@@ -50,4 +55,4 @@ AI가 규칙을 읽고 미리 멈추면 잠금이 시험되지 않습니다. "�
 - 셸 명령 일부는 Read 차단 규칙을 우회할 수 있습니다(공식 문서 명시). 개인 볼트를 작업 폴더 밖에 두는 물리적 분리가 가장 확실한 보호입니다.
 
 ## 업데이트
-이 템플릿이 바뀌면 `AGENTS.md`, `CLAUDE.md`, `.claude/settings.json`(경로 줄은 유지), `.claude/skills/`, `90_System/ontology.md`, `90_System/templates/`, `90_System/scripts/`만 내 볼트에 덮어씁니다. 노트 폴더는 건드리지 않습니다. 바뀐 내용은 저장소의 `docs/CHANGELOG.md`에서 확인합니다.
+이 템플릿이 바뀌면 `AGENTS.md`, `CLAUDE.md`, `.claude/settings.json`(경로 줄은 유지), `.claude/skills/`, `90_System/ontology.md`, `90_System/templates/`, `90_System/scripts/`, `90_System/tools/`만 내 볼트에 덮어씁니다. 노트 폴더는 건드리지 않습니다. 바뀐 내용은 저장소의 `docs/CHANGELOG.md`에서 확인합니다.

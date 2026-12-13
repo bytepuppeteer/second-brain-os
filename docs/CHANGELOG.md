@@ -1,7 +1,12 @@
 # Changelog
 
-## Unreleased
+## 0.6.0 — 2026-12-13 (work log + weekly review)
+Added
+- `tools/lib/common.py`: `AGENT_LOG_DIR` env var moves the log folder (relative to the project or absolute); selftest covers it.
+- `vault-template/90_System/tools/`: copy of the logging hook and cost report, wired to 6 Claude Code hooks with `AGENT_LOG_DIR=90_System/logs`; raw logs are git-ignored.
+- `/weekly-review` skill, `weekly_stats.py` (daily notes, habits, wiki activity, commits, AI usage), `templates/weekly.md`, `ADR-0004`.
 Changed
+- Ontology 1.2.1 (weekly template). `AGENTS.md` gains a 기록 section.
 - `wiki-ingest`: tables get a `출처:` line; wrong-looking commands, options or numbers in a source are kept as written and flagged under 미확인·충돌 instead of silently fixed; English-only terms keep English names.
 - `vault-template/AGENTS.md`: commit section (Conventional Commits with vault scopes, English body ending in a `Verified:` line); the AI proposes a title and description after each task.
 Fixes
