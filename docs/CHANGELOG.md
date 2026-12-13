@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+Fixes
+- `AGENTS.md`, `/weekly-review`: run shell commands from the vault root without `cd`; Claude Code blocks compound `cd` commands with relative reads when Read deny rules exist.
+
 ## 0.6.0 — 2026-12-13 (work log + weekly review)
 Added
 - `tools/lib/common.py`: `AGENT_LOG_DIR` env var moves the log folder (relative to the project or absolute); selftest covers it.

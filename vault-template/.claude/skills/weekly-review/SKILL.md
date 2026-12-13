@@ -10,6 +10,7 @@ disable-model-invocation: true
 대상 주: `$ARGUMENTS` (비어 있으면 이번 주)
 
 ## 1. 숫자 모으기
+명령은 볼트 루트에서 `cd` 없이 아래 그대로 하나씩 실행한다(`cd`를 묶으면 권한 규칙에 막힌다).
 - `python 90_System/scripts/weekly_stats.py --week <주>`를 실행한다(이번 주면 `--week` 생략).
   - 출력: 일일 노트, 습관, 학습·위키, 커밋, AI 사용량
 - `python 90_System/tools/report/cost_report.py --days 7`을 실행해 비용·오류 요약을 얻는다.
