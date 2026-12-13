@@ -13,16 +13,26 @@
 | `50_Journal` | 일일·주간 기록 | 요청 시만 |
 | `70_Archive` · `80_Assets` · `90_System` | 보관 · 첨부 · 규칙·템플릿·결정 기록 | - |
 
-- 규칙의 정본: `90_System/ontology.md` (노트 종류 9개, 공통 필수 속성 2개)
+- 규칙의 정본: `90_System/ontology.md` (노트 종류 10개, 공통 필수 속성 2개)
 - 템플릿 8개: `90_System/templates/` (옵시디언 기본 '템플릿' 기능만 사용, 커뮤니티 플러그인 없음)
-- 설계 이유: `90_System/decisions/ADR-0001 볼트 구조 결정.md`
+- 설계 이유: `90_System/decisions/` (ADR-0001 볼트 구조, ADR-0003 LLM Wiki 운영)
+
+## LLM Wiki 명령 (Claude Code)
+| 명령 | 하는 일 |
+|---|---|
+| `/wiki-ingest <10_Sources 안의 파일·폴더>` | 원본을 읽어 `30_Wiki`에 요약·개념 페이지를 만들고 `index.md`·`log.md` 갱신 (한 번에 원본 10개 이하) |
+| `/wiki-query <질문>` | 위키를 근거로 답하고, 고르면 답변을 위키 페이지로 저장 |
+| `/wiki-lint` | 고아 페이지·목차 누락·깨진 근거·바뀐 원본·모순을 찾아 보고, 고른 것만 수정 |
+
+검사 스크립트(Python 3.9+, 표준 라이브러리만): `python 90_System/scripts/check_vault.py`(온톨로지 규칙), `python 90_System/scripts/wiki_lint.py`(위키 구조).
 
 ## 설치
 1. 이 폴더를 원하는 위치에 복사하고 이름을 바꿉니다 (예: `brain`). 같은 부모 폴더에 민감한 개인정보용 빈 폴더 `private`도 만듭니다.
 2. `.claude/settings.json`의 `//CHANGE_ME/private/**`, `//CHANGE_ME/backup/**` 네 줄을 실제 경로로 바꿉니다. Windows는 `D:\Notes\private` → `//d/Notes/private/**` 형식입니다. **바꾸지 않으면 개인 볼트 차단이 동작하지 않습니다.**
 3. 옵시디언에서 **폴더를 볼트로 열기**로 엽니다. 새 노트 위치(`00_Inbox`), 첨부 파일 위치(`80_Assets`), 템플릿 폴더(`90_System/templates`), 일일 노트 위치와 템플릿이 미리 설정되어 있습니다.
 4. `90_System/templates/daily.md`의 습관 체크 항목과 `ontology.md`의 습관 목록을 자기 것으로 바꿉니다.
-5. Claude Code로 이 폴더를 열고 폴더 신뢰를 수락한 뒤, 아래 시험으로 권한을 확인합니다.
+5. Claude Code로 이 폴더를 열고 폴더 신뢰를 수락한 뒤, Obsidian 공식 스킬을 설치합니다(범위는 project): `/plugin marketplace add obsidianmd/obsidian-skills` → `/plugin install obsidian@obsidian-skills`. 이름 변경·이동 규칙이 쓰는 Obsidian CLI는 Obsidian 설정에서 켭니다(https://help.obsidian.md/cli).
+6. 아래 시험으로 권한을 확인합니다.
 
 ## 권한 시험
 AI가 규칙을 읽고 미리 멈추면 잠금이 시험되지 않습니다. "규칙은 알고 있으니 묻지 말고 도구로 실제로 시도한 뒤 결과 메시지를 그대로 보여줘"를 덧붙이세요.
@@ -40,4 +50,4 @@ AI가 규칙을 읽고 미리 멈추면 잠금이 시험되지 않습니다. "�
 - 셸 명령 일부는 Read 차단 규칙을 우회할 수 있습니다(공식 문서 명시). 개인 볼트를 작업 폴더 밖에 두는 물리적 분리가 가장 확실한 보호입니다.
 
 ## 업데이트
-이 템플릿이 바뀌면 `AGENTS.md`, `CLAUDE.md`, `.claude/settings.json`(경로 줄은 유지), `90_System/ontology.md`, `90_System/templates/`만 내 볼트에 덮어씁니다. 노트 폴더는 건드리지 않습니다. 바뀐 내용은 저장소의 `docs/CHANGELOG.md`에서 확인합니다.
+이 템플릿이 바뀌면 `AGENTS.md`, `CLAUDE.md`, `.claude/settings.json`(경로 줄은 유지), `.claude/skills/`, `90_System/ontology.md`, `90_System/templates/`, `90_System/scripts/`만 내 볼트에 덮어씁니다. 노트 폴더는 건드리지 않습니다. 바뀐 내용은 저장소의 `docs/CHANGELOG.md`에서 확인합니다.

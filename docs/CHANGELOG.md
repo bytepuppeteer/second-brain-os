@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.5.0 — 2026-12-13 (LLM Wiki loop)
+Added
+- `vault-template/.claude/skills/`: `/wiki-ingest`, `/wiki-query`, `/wiki-lint` (manual only, `disable-model-invocation: true`).
+- `vault-template/90_System/scripts/check_vault.py` (ontology check) and `wiki_lint.py` (orphans, index coverage, broken `source`, kind/folder/name rules, stale summaries). Python 3.9+, stdlib only.
+- `vault-template/30_Wiki/index.md`, `log.md`; `ADR-0003 LLM Wiki 운영 방식`.
+Changed
+- `AGENTS.md`: Obsidian syntax follows the official obsidian-skills plugin (obsidianmd/obsidian-skills) but the ontology wins on properties; renames/moves only via Obsidian CLI `rename`/`move` so links update. README install step adds the plugin.
+- Ontology 1.2.0: wiki pages require `kind` (`summary`/`concept`/`answer`); wiki naming rules. `AGENTS.md` gains an LLM Wiki section.
+
 ## 0.4.2 — 2026-12-13 (ontology 1.1.0)
 Changed
 - `vault-template/90_System/ontology.md` 1.1.0: type `prompt` (`90_System/prompts`), source media `report` and `mixed`, optional book properties (`title`, `published`, `coverUrl`, `rating`).

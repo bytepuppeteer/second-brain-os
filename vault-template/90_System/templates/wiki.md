@@ -1,5 +1,6 @@
 ---
 type: wiki
+kind: concept
 author: ai
 created: {{date:YYYY-MM-DD}}
 description: ""

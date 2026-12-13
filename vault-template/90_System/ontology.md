@@ -3,10 +3,10 @@ type: decision
 status: accepted
 created: 2026-12-13
 description: "볼트의 노트 종류(type), 속성, 관계, 허용값의 정본. 바꿀 때는 version을 올리고 변경 이력에 이유를 적는다."
-version: 1.1.0
+version: 1.2.0
 ---
 
-# 온톨로지 v1.1.0
+# 온톨로지 v1.2.0
 
 이 파일이 속성 규칙의 **정본**입니다. 템플릿, AI 규칙, 검사 스크립트가 이 파일과 다르면 이 파일이 맞습니다.
 
@@ -32,7 +32,7 @@ version: 1.1.0
 | `source` | 원본·발췌 (강의, 책, 글, 영상) | `10_Sources` | `medium`, `status` | source |
 | `note` | 내 말로 쓴 개념·영구 노트 | `20_Notes` | `status` | note |
 | `moc` | 주제별 지도 노트 (목차) | `20_Notes` | - | moc |
-| `wiki` | AI가 원본을 정리한 페이지 | `30_Wiki` | `source`, `author: ai` | wiki |
+| `wiki` | AI가 원본을 정리한 페이지 | `30_Wiki` | `kind`, `source`, `author: ai` | wiki |
 | `project` | 결과물 프로젝트 허브 (도서, 강의, 이력서, 홈페이지) | `40_Projects/<프로젝트>/` | `status` | project |
 | `content` | 결과물 조각 (장, 강의안, 글, 이력서 항목) | `40_Projects/<프로젝트>/` | `up`, `status`, `author` | content |
 | `daily` | 일일 기록 | `50_Journal/daily` | - | daily |
@@ -51,6 +51,7 @@ version: 1.1.0
 | `medium` (source) | `lecture` / `book` / `article` / `video` / `paper` / `web` / `report`(조사 보고서) / `mixed`(출처가 여럿이거나 불명) |
 | `medium` (content) | `chapter` / `script` / `post` / `resume` / `page` |
 | `author` | `me` / `ai` / `mixed` |
+| `kind` (wiki) | `summary`(원본 1개 요약) / `concept`(여러 원본을 합친 개념) / `answer`(저장한 질의 답변) |
 
 ## 4. 관계
 
@@ -66,6 +67,7 @@ version: 1.1.0
 - 파일 이름 = 노트 제목. 볼트 안에서 겹치지 않게 짓는다. 용어 노트는 `한글명(English)` 형식 (예: `스니핑 공격(Sniffing Attack)`).
 - 날짜가 있는 노트: `YYYY-MM-DD` (예: `2026-12-13`), 주간: `YYYY-Www` (예: `2026-W50`).
 - 결정 기록: `ADR-0001 제목`.
+- 위키 페이지: 요약 `<원본 제목> (요약)`, 개념 `한글명(English)`(이미 다른 노트가 쓰는 이름이면 `<이름> (위키)`), 답변 `<질문 요지> (답변)`. `30_Wiki/index.md`(목차)와 `30_Wiki/log.md`(작업 기록)는 속성 없는 시스템 파일.
 - 프로젝트 폴더: `40_Projects/<종류>-<이름>/` (예: `도서-정보보안기사`). 허브 노트 이름은 폴더 이름과 같게.
 
 ## 6. 변경 규칙
@@ -77,3 +79,4 @@ version: 1.1.0
 ## 변경 이력
 - 1.0.0 (2026-12-13): 최초 작성. 기존 볼트의 `uid`, `updated`는 폐지(이름·Git 이력으로 대체).
 - 1.1.0 (2026-12-13): 기존 볼트 이전에 맞춰 type `prompt`, medium `report`·`mixed`, 도서 선택 속성 추가 (ADR-0002).
+- 1.2.0 (2026-12-13): LLM Wiki 운영을 위해 wiki 필수 속성 `kind`와 위키 이름 규칙 추가 (ADR-0003).
