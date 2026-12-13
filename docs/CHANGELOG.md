@@ -2,7 +2,10 @@
 
 ## Unreleased
 Changed
+- `wiki-ingest`: tables get a `출처:` line; wrong-looking commands, options or numbers in a source are kept as written and flagged under 미확인·충돌 instead of silently fixed; English-only terms keep English names.
 - `vault-template/AGENTS.md`: commit section (Conventional Commits with vault scopes, English body ending in a `Verified:` line); the AI proposes a title and description after each task.
+Fixes
+- `wiki_lint.py` no longer writes `__pycache__` into the vault; `.gitignore` ignores Python bytecode.
 
 ## 0.5.0 — 2026-12-13 (LLM Wiki loop)
 Added
