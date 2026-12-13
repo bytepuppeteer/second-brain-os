@@ -174,6 +174,9 @@ with tempfile.TemporaryDirectory() as tmp:
     run("hooks/log_event.py", ["--tool", "claude"], {"hook_event_name": "UserPromptSubmit", "session_id": "priv2",
         "prompt": "opt-in prompt"}, {**env, "AGENT_LOG_PROMPTS": "1"})
     expect("prompt logged when AGENT_LOG_PROMPTS=1", "opt-in prompt" in (tmp / "logs" / "events.jsonl").read_text())
+    run("hooks/log_event.py", ["--tool", "claude"], {"hook_event_name": "Stop", "session_id": "dir"},
+        {**env, "AGENT_LOG_DIR": "90_System/logs"})
+    expect("AGENT_LOG_DIR moves logs under the project", (tmp / "90_System" / "logs" / "events.jsonl").exists())
 
     # retention
     with open(tmp / "logs" / "events.jsonl", "a", encoding="utf-8") as f:
@@ -226,6 +229,13 @@ with tempfile.TemporaryDirectory() as tmp:
     bad.mkdir()
     (bad / "SKILL.md").write_text("---\nname: Bad--Name\ndescription: x\n---\n")
     expect("lint rejects invalid skill name", subprocess.run(kit + ["lint"], capture_output=True).returncode == 1)
+
+# ---------------- vault-template copies match their sources ----------------
+copies = [(REPO / "tools" / f, REPO / "vault-template/90_System/tools" / f)
+          for f in ("hooks/log_event.py", "lib/__init__.py", "lib/common.py", "lib/adapters.py", "lib/usage.py", "report/cost_report.py")]
+copies.append((REPO / "agentkit/pricing.json", REPO / "vault-template/90_System/agentkit/pricing.json"))
+drift = [dst.relative_to(REPO).as_posix() for src, dst in copies if not dst.exists() or src.read_bytes() != dst.read_bytes()]
+expect("vault-template copies identical to tools/ and agentkit/" + (f" (drift: {', '.join(drift)})" if drift else ""), not drift)
 
 print(f"\n{'ALL PASSED' if not failures else f'{len(failures)} FAILED: ' + ', '.join(failures)}")
 sys.exit(1 if failures else 0)

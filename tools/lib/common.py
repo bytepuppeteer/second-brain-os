@@ -40,13 +40,14 @@ def now() -> str:
 
 
 def log_dir(payload: dict | None = None) -> Path:
-    """Repo-local logs/ — CLAUDE_PROJECT_DIR, Antigravity workspacePaths, or this repo."""
+    """Repo-local logs/ — CLAUDE_PROJECT_DIR, Antigravity workspacePaths, or this repo.
+    AGENT_LOG_DIR overrides the folder (relative to that root, or absolute)."""
     payload = payload or {}
     root = os.environ.get("CLAUDE_PROJECT_DIR")
     if not root:
         ws = payload.get("workspacePaths")
         root = ws[0] if isinstance(ws, list) and ws else None
-    d = Path(root or REPO) / "logs"
+    d = Path(root or REPO) / os.environ.get("AGENT_LOG_DIR", "logs")
     d.mkdir(parents=True, exist_ok=True)
     return d
 
