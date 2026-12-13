@@ -1,5 +1,9 @@
 # Changelog
 
+## Unreleased
+Changed
+- `vault-template/AGENTS.md`: commit section (Conventional Commits with vault scopes, English body ending in a `Verified:` line); the AI proposes a title and description after each task.
+
 ## 0.5.0 — 2026-12-13 (LLM Wiki loop)
 Added
 - `vault-template/.claude/skills/`: `/wiki-ingest`, `/wiki-query`, `/wiki-lint` (manual only, `disable-model-invocation: true`).
