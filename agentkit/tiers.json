@@ -1,0 +1,15 @@
+{
+  "_README": "Single place to re-route every agent. Agents in agentkit/agents/*.json name a tier; tools/agentkit.py writes the per-tool model/effort. Codex model null = use Codex's recommended model (check `/model` before pinning).",
+  "tiers": {
+    "LOW":  { "claude": { "model": "haiku",  "effort": "low" },    "codex": { "model": null, "effort": "low" },    "antigravity": { "model": "flash" } },
+    "MID":  { "claude": { "model": "sonnet", "effort": "medium" }, "codex": { "model": null, "effort": "medium" }, "antigravity": { "model": "flash" } },
+    "HIGH": { "claude": { "model": "opus",   "effort": "high" },   "codex": { "model": null, "effort": "high" },   "antigravity": { "model": "pro" } }
+  },
+  "tool_profiles": {
+    "_README": "Named tool sets. Codex cannot restrict tools per agent; read-only intent is added to its instructions instead.",
+    "search":   { "claude": ["Read", "Glob", "Grep"],                                  "antigravity": ["read_file"],                                              "readonly": true },
+    "research": { "claude": ["Read", "Glob", "Grep", "WebSearch", "WebFetch"],         "antigravity": ["read_file"],                                              "readonly": true },
+    "verify":   { "claude": ["Read", "Glob", "Grep", "Bash"],                          "antigravity": ["read_file", "run_command"],                               "readonly": true },
+    "edit":     { "claude": ["Read", "Glob", "Grep", "Edit", "Write", "Bash"],         "antigravity": ["read_file", "edit_file", "write_file", "run_command"], "readonly": false }
+  }
+}

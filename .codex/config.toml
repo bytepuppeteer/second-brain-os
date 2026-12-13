@@ -1,0 +1,31 @@
+# .codex/config.toml — project-level Codex config (loaded only when this project is trusted)
+# Precedence: CLI flags > --profile file > project .codex/config.toml > ~/.codex/config.toml > defaults
+# NOTE: provider, notification, telemetry (otel) keys are IGNORED here — put them in ~/.codex/config.toml.
+#       See templates/user-level/codex/ for the user-level file and profiles.
+
+# Model: leave unset to use Codex's current recommended model.
+# Model names change often — run `/model` inside codex to see the current list, then pin if needed:
+# model = "<current-model-slug>"
+
+model_reasoning_effort = "medium"        # minimal | low | medium | high | xhigh
+plan_mode_reasoning_effort = "high"      # deeper thinking only while planning
+
+# Permissions: auto read/edit/test inside the workspace, ask for anything riskier.
+approval_policy = "on-request"           # untrusted | on-request | never
+sandbox_mode = "workspace-write"         # read-only | workspace-write | danger-full-access
+
+[sandbox_workspace_write]
+network_access = false                   # flip per-run: codex -c sandbox_workspace_write.network_access=true
+
+# AGENTS.md handling (shared core lives at repo root)
+project_doc_max_bytes = 32768
+
+[agents]
+max_concurrent_threads_per_session = 4
+default_subagent_reasoning_effort = "low" # subagents do mechanical work by default; override per agent file
+
+# MCP servers (project scope works only in trusted projects). Keep secrets out of this file:
+# put tokens in ~/.codex/config.toml or the environment. Pin package versions instead of @latest for production.
+# [mcp_servers.context7]
+# command = "npx"
+# args = ["-y", "@upstash/context7-mcp@latest"]

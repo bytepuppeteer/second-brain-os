@@ -1,0 +1,90 @@
+{
+  "_README": "A pack = a folder under agentkit/skills/. A preset = packs built into the tool folders. Fewer active skills = smaller startup listing (~30-60 tokens per skill). Build: python3 tools/agentkit.py build --preset <name>  (or --packs core,dev)",
+  "default_preset": "general",
+  "presets": {
+    "minimal": [
+      "core"
+    ],
+    "general": [
+      "core",
+      "dev",
+      "research",
+      "writing",
+      "ops"
+    ],
+    "dev": [
+      "core",
+      "dev",
+      "data",
+      "ai",
+      "ops"
+    ],
+    "research": [
+      "core",
+      "research",
+      "writing",
+      "biz"
+    ],
+    "writing": [
+      "core",
+      "writing",
+      "research"
+    ],
+    "learning": [
+      "core",
+      "learn"
+    ],
+    "pro": [
+      "core",
+      "pro",
+      "audit",
+      "research"
+    ],
+    "security": [
+      "core",
+      "sec",
+      "dev",
+      "ops"
+    ],
+    "media": [
+      "core",
+      "media",
+      "writing"
+    ],
+    "business": [
+      "core",
+      "biz",
+      "research",
+      "data"
+    ],
+    "all": [
+      "core",
+      "dev",
+      "research",
+      "writing",
+      "learn",
+      "pro",
+      "audit",
+      "biz",
+      "sec",
+      "media",
+      "data",
+      "ai",
+      "ops"
+    ],
+    "ai": [
+      "core",
+      "ai",
+      "data",
+      "dev",
+      "research"
+    ]
+  },
+  "user_invoked": [
+    "wf-handoff",
+    "ops-cost-report",
+    "ops-config-tune",
+    "meta-write-skill"
+  ],
+  "_user_invoked_README": "Claude Code: these get `disable-model-invocation: true` (run only via /name, never auto-loaded). Other tools load them normally."
+}

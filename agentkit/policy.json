@@ -1,0 +1,124 @@
+{
+  "_README": "Read by tools/hooks/guard.py for Claude Code, Codex and Antigravity. Regexes are case-insensitive. deny = hard block; ask = human confirms (Codex has no ask -> deny with instructions). After editing run python3 tools/selftest.py.",
+  "dangerous_commands": [
+    [
+      "\\brm\\s+(-[a-z]+\\s+)*-[a-z]*r[a-z]*\\s+(-[a-z]+\\s+)*(/|~|\\$HOME|\\*|\\.\\.?/?)(\\s|$)",
+      "Recursive delete of root, home, parent or wildcard"
+    ],
+    [
+      "\\bfind\\s+(/|~|\\$HOME)\\S*\\s.*-delete\\b",
+      "Mass delete with find"
+    ],
+    [
+      "\\bgit\\s+push\\b.*(\\s(--force|-f)(\\s|$)|\\s\\+\\S)",
+      "Force-push rewrites shared history"
+    ],
+    [
+      "\\bgit\\s+reset\\s+--hard\\b",
+      "Discards uncommitted work"
+    ],
+    [
+      "\\bgit\\s+clean\\s+-[a-z]*f",
+      "Deletes untracked files"
+    ],
+    [
+      "\\bsudo\\b",
+      "Privilege escalation"
+    ],
+    [
+      "\\bmkfs(\\.|\\s)",
+      "Formats a filesystem"
+    ],
+    [
+      "\\bdd\\s+.*of=/dev/",
+      "Raw write to a device"
+    ],
+    [
+      "\\b(curl|wget)\\b[^|]*\\|\\s*(sudo\\s+)?(ba|z)?sh\\b",
+      "Pipes a remote script into a shell"
+    ],
+    [
+      "\\bchmod\\s+-R\\s+777\\b",
+      "World-writable permissions"
+    ],
+    [
+      "\\b(DROP\\s+(TABLE|DATABASE|SCHEMA)|TRUNCATE\\s+TABLE)\\b",
+      "Destructive SQL"
+    ],
+    [
+      "\\b(terraform|tofu)\\s+destroy\\b",
+      "Destroys infrastructure"
+    ],
+    [
+      "\\bkubectl\\s+delete\\s+(ns|namespace)\\b",
+      "Deletes a namespace"
+    ],
+    [
+      "\\b(printenv|env)\\s*($|\\|)",
+      "Dumps all environment variables (may contain secrets)"
+    ]
+  ],
+  "secret_paths": [
+    "(^|/)\\.env(\\.[\\w.-]+)?$",
+    "(^|/)secrets?/",
+    "\\.(pem|key|p12|pfx|keystore|jks)$",
+    "(^|/)id_(rsa|ed25519|ecdsa)(\\.pub)?$",
+    "(^|/)\\.aws/credentials$",
+    "(^|/)\\.ssh/",
+    "(^|/)\\.netrc$",
+    "(^|/)\\.npmrc$",
+    "(^|/)\\.docker/config\\.json$",
+    "(^|/)\\.git-credentials$"
+  ],
+  "secret_path_exceptions": [
+    "\\.env\\.example$",
+    "\\.env\\.sample$",
+    "\\.env\\.template$"
+  ],
+  "_protected_README": "Agent guardrail files. Edits need a human: Claude Code / Antigravity ask, Codex denies.",
+  "protected_paths": [
+    "(^|/)\\.claude/settings(\\.local)?\\.json$",
+    "(^|/)\\.codex/(config\\.toml|hooks\\.json|rules/)",
+    "(^|/)\\.agents/(hooks|mcp_config)\\.json$",
+    "(^|/)\\.mcp\\.json$",
+    "(^|/)agentkit/policy\\.json$",
+    "(^|/)tools/hooks/",
+    "(^|/)tools/lib/",
+    "(^|/)\\.github/workflows/"
+  ],
+  "_secret_content_README": "Credential formats blocked from being written into files (specific formats only, to avoid false positives).",
+  "secret_content": [
+    [
+      "sk-(ant-|proj-)?[A-Za-z0-9_-]{20,}",
+      "API key (sk-...)"
+    ],
+    [
+      "AKIA[0-9A-Z]{16}",
+      "AWS access key"
+    ],
+    [
+      "gh[pousr]_[A-Za-z0-9]{30,}",
+      "GitHub token"
+    ],
+    [
+      "github_pat_[A-Za-z0-9_]{30,}",
+      "GitHub fine-grained token"
+    ],
+    [
+      "xox[baprs]-[A-Za-z0-9-]{10,}",
+      "Slack token"
+    ],
+    [
+      "hf_[A-Za-z0-9]{30,}",
+      "Hugging Face token"
+    ],
+    [
+      "AIza[0-9A-Za-z_-]{35}",
+      "Google API key"
+    ],
+    [
+      "-----BEGIN [A-Z ]*PRIVATE KEY-----",
+      "Private key"
+    ]
+  ]
+}

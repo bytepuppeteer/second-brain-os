@@ -1,0 +1,25 @@
+# Validates the agent configuration on every push / PR.
+# Security: read-only token; pin actions to a full commit SHA in production (Dependabot can keep them updated).
+name: agent-config
+on:
+  push:
+    paths: ["agentkit/**", "tools/**", ".claude/**", ".codex/**", ".agents/**", "AGENTS.md", "CLAUDE.md"]
+  pull_request:
+    paths: ["agentkit/**", "tools/**", ".claude/**", ".codex/**", ".agents/**", "AGENTS.md", "CLAUDE.md"]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Lint skills, rules, agents
+        run: python3 tools/agentkit.py lint
+      - name: Generated files match agentkit/ (no hand edits, no forgotten rebuild)
+        run: python3 tools/agentkit.py check
+      - name: Hooks, guard policy, report, builder
+        run: python3 tools/selftest.py

@@ -1,0 +1,10 @@
+{
+ "preset": "general",
+ "packs": [
+  "core",
+  "dev",
+  "research",
+  "writing",
+  "ops"
+ ]
+}

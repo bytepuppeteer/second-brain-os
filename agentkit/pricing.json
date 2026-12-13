@@ -1,0 +1,67 @@
+{
+  "_README": "USD per 1M tokens. Prices change often: fill these from the official pricing pages and set 'updated'. Keys are matched as case-insensitive prefixes/substrings of the model id (longest match wins). null = unknown -> report shows tokens only. Claude Code sessions also use Claude's own cost estimate from logs/claude_cost.jsonl.",
+  "updated": null,
+  "sources": [
+    "https://www.anthropic.com/pricing (Claude API)",
+    "https://openai.com/api/pricing (OpenAI API)",
+    "https://ai.google.dev/pricing (Gemini API)"
+  ],
+  "models": {
+    "claude-opus": {
+      "input": null,
+      "output": null,
+      "cache_read": null,
+      "cache_write": null
+    },
+    "claude-sonnet": {
+      "input": null,
+      "output": null,
+      "cache_read": null,
+      "cache_write": null
+    },
+    "claude-haiku": {
+      "input": null,
+      "output": null,
+      "cache_read": null,
+      "cache_write": null
+    },
+    "claude-fable": {
+      "input": null,
+      "output": null,
+      "cache_read": null,
+      "cache_write": null
+    },
+    "gpt-": {
+      "input": null,
+      "output": null,
+      "cache_read": null,
+      "cache_write": null
+    },
+    "gemini-pro": {
+      "input": null,
+      "output": null,
+      "cache_read": null,
+      "cache_write": null
+    },
+    "gemini-flash": {
+      "input": null,
+      "output": null,
+      "cache_read": null,
+      "cache_write": null
+    }
+  },
+  "model_tiers": {
+    "_README": "Report only: maps concrete model ids (substring, longest match) to LOW/MID/HIGH for routing suggestions. Agent routing itself lives in tiers.json.",
+    "haiku": "LOW",
+    "flash": "LOW",
+    "luna": "LOW",
+    "-mini": "LOW",
+    "sonnet": "MID",
+    "terra": "MID",
+    "opus": "HIGH",
+    "fable": "HIGH",
+    "gemini-pro": "HIGH",
+    "-pro": "HIGH",
+    "sol": "HIGH"
+  }
+}

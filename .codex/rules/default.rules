@@ -1,0 +1,47 @@
+# .codex/rules/default.rules — command policy (Starlark). Most restrictive matching rule wins.
+# decision: allow (run without prompt) | prompt (ask each time) | forbidden (block)
+# Loaded only when the project .codex/ layer is trusted.
+
+# --- forbidden: irreversible / dangerous ---
+prefix_rule(
+    pattern = ["git", "push", "--force"],
+    decision = "forbidden",
+    justification = "Force-push rewrites shared history.",
+    match = ["git push --force origin main"],
+)
+prefix_rule(
+    pattern = ["git", "push", "-f"],
+    decision = "forbidden",
+    justification = "Force-push rewrites shared history.",
+)
+prefix_rule(
+    pattern = ["git", "reset", "--hard"],
+    decision = "forbidden",
+    justification = "Discards uncommitted work.",
+)
+prefix_rule(
+    pattern = ["sudo"],
+    decision = "forbidden",
+    justification = "No privilege escalation from the agent.",
+)
+
+# --- prompt: side effects outside the repo ---
+prefix_rule(
+    pattern = ["git", "push"],
+    decision = "prompt",
+    justification = "Publishing commits needs a human check.",
+)
+prefix_rule(pattern = ["npm", "install"], decision = "prompt", justification = "New dependency.")
+prefix_rule(pattern = ["pip", "install"], decision = "prompt", justification = "New dependency.")
+prefix_rule(pattern = ["docker"], decision = "prompt", justification = "Container side effects.")
+prefix_rule(pattern = ["curl"], decision = "prompt", justification = "Network access.")
+
+# --- allow: safe, frequent, read-only or test commands ---
+prefix_rule(pattern = ["git", "status"], decision = "allow")
+prefix_rule(pattern = ["git", "diff"], decision = "allow")
+prefix_rule(pattern = ["git", "log"], decision = "allow")
+prefix_rule(pattern = ["pytest"], decision = "allow")
+prefix_rule(pattern = ["npm", "run", "test"], decision = "allow")
+prefix_rule(pattern = ["npm", "run", "lint"], decision = "allow")
+prefix_rule(pattern = ["python3", "tools/report/cost_report.py"], decision = "allow")
+prefix_rule(pattern = ["python3", "tools/agentkit.py"], decision = "allow")

@@ -1,0 +1,32 @@
+# Changelog
+
+## 0.4.0 — 2026-12-13 (vault template, public release)
+Added
+- `vault-template/`: Obsidian vault skeleton (folders 00–90, `AGENTS.md`/`CLAUDE.md`, permission settings that block `10_Sources` writes and a private vault outside the folder, ontology v1.0.0, 8 core-plugin templates, sample ADR).
+- `LICENSE` (MIT). Repository published as `second-brain-os`.
+Changed
+- README: describes both components; quick start removes `vault-template/` when copying into a code repo.
+
+## 0.3.0 — 2026-12-10 (review hardening)
+Security
+- Guard: secret paths inside shell commands (`cat ~/.ssh/id_rsa`), `+refspec` force-push, split `rm -r -f`, `find / -delete`, env dumps.
+- Guard: credentials written into files are blocked (sk-, AKIA, gh*_, github_pat_, xox*, hf_, AIza, private keys).
+- Guard: edits to the agent's own guardrails (settings, hooks, policy, MCP, CI) need a human (Claude/Antigravity ask, Codex deny).
+- Claude settings: matching `ask` rules for guardrail files; `.env` Write denied; user template enables the OS sandbox.
+- Logs: prompts stored as length only unless `AGENT_LOG_PROMPTS=1`; file bodies never stored; `--prune-days` retention.
+Fixes
+- Removed `CLAUDE_CODE_SUBAGENT_MODEL` (could override per-agent tiers).
+- User-level statusline pointed at a v1 path; removed (project sets it).
+- Hooks run on Python 3.9+ (macOS default); Antigravity hooks resolve the repo root instead of relying on cwd.
+- User-level instruction templates no longer duplicate project rules (double token cost).
+Added
+- `agentkit.py check` + `.github/workflows/agent-config.yml` (lint, drift check, self-test).
+- MCP templates: `.mcp.json.example` (Claude), `.agents/mcp_config.json.example` (Antigravity), commented `[mcp_servers]` (Codex).
+- `ai` pack: ai-model-select, ai-eval, ai-rag (61 skills).
+- `VERSION`, this changelog. Self-test: 75 checks.
+
+## 0.2.0 — 2026-12-10
+- Single source `agentkit/` → generated config for 3 tools; 58 atomic skills in 12 packs with presets; tier routing; A/B report.
+
+## 0.1.0 — 2026-12-10
+- First template: shared AGENTS.md, 12 domain skills, hooks, cost report.

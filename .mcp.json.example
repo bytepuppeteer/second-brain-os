@@ -1,0 +1,12 @@
+{
+  "_README": "Copy to .mcp.json to enable. Claude Code asks before using project MCP servers. Use ${VAR} for secrets (never literal tokens) and pin versions instead of @latest.",
+  "mcpServers": {
+    "context7": {
+      "command": "npx",
+      "args": [
+        "-y",
+        "@upstash/context7-mcp@latest"
+      ]
+    }
+  }
+}

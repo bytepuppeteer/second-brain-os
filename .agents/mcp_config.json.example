@@ -1,0 +1,9 @@
+{
+  "_README": "Copy to .agents/mcp_config.json (git-ignored: Antigravity has no ${VAR} substitution, so tokens would be literal). Remove this key.",
+  "mcpServers": {
+    "context7": {
+      "command": "npx",
+      "args": ["-y", "@upstash/context7-mcp@latest"]
+    }
+  }
+}

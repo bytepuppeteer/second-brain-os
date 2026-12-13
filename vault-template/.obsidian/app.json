@@ -1,0 +1,9 @@
+{
+  "openBehavior": "daily",
+  "newFileLocation": "folder",
+  "newFileFolderPath": "00_Inbox",
+  "attachmentFolderPath": "80_Assets",
+  "alwaysUpdateLinks": true,
+  "promptDelete": true,
+  "showLineNumber": true
+}

@@ -1,0 +1,9 @@
+{
+  "_README": "Copy to .claude/settings.local.json (git-ignored) for personal overrides on this machine. Remove this key.",
+  "model": "sonnet",
+  "permissions": {
+    "allow": [
+      "Bash(docker compose up*)"
+    ]
+  }
+}

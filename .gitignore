@@ -1,0 +1,23 @@
+# Agent logs and reports (may contain prompts and code snippets)
+logs/*
+!logs/.gitkeep
+
+# Personal / machine-local agent config
+.claude/settings.local.json
+CLAUDE.local.md
+AGENTS.override.md
+
+# Secrets
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+secrets/
+
+# NOTE: do NOT ignore .agents/ — Antigravity won't index rules/skills that are git-ignored.
+
+# MCP config for Antigravity holds literal tokens (no env substitution)
+.agents/mcp_config.json
+# Python caches
+__pycache__/

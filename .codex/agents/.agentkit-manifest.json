@@ -1,0 +1,8 @@
+[
+ "fast-worker.toml",
+ "planner.toml",
+ "researcher.toml",
+ "reviewer.toml",
+ "scout.toml",
+ "verifier.toml"
+]

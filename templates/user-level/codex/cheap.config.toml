@@ -1,0 +1,5 @@
+# ~/.codex/cheap.config.toml — `codex --profile cheap`
+# Top-level keys only (do not nest under [profiles.cheap]).
+# model = "<small/fast model slug>"   # check `/model`
+model_reasoning_effort = "low"
+plan_mode_reasoning_effort = "medium"
