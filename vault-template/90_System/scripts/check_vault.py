@@ -5,7 +5,7 @@
 
 Errors (exit 1): missing frontmatter, unknown type, missing required property, bad date or allowed value,
 duplicate file names. Info only: links that point to notes not written yet.
-Skipped: 00_Inbox (exempt by the ontology), 90_System/templates, 90_System/migration, hidden folders,
+Skipped: 00_Inbox (exempt by the ontology), 90_System/templates, 90_System/migration, 90_System/logs, hidden folders,
 AGENTS.md / CLAUDE.md / README.md at the vault root, and 30_Wiki/index.md, 30_Wiki/log.md.
 The rules below mirror ontology.md; if they differ, ontology.md is right and this file must be updated.
 Python 3.9+, standard library only.
@@ -30,7 +30,7 @@ MEDIUM = {"source": {"lecture", "book", "article", "video", "paper", "web", "rep
           "content": {"chapter", "script", "post", "resume", "page"}}
 AUTHOR = {"me", "ai", "mixed"}
 KIND = {"summary", "concept", "answer"}
-SKIP_DIRS = {"00_Inbox", "90_System/templates", "90_System/migration"}
+SKIP_DIRS = {"00_Inbox", "90_System/templates", "90_System/migration", "90_System/logs"}  # logs: generated reports
 SKIP_ROOT_FILES = {"AGENTS.md", "CLAUDE.md", "README.md"}  # instructions for AI tools, not notes
 SKIP_FILES = {"30_Wiki/index.md", "30_Wiki/log.md"}  # wiki system files, no frontmatter
 DATE = re.compile(r"^\d{4}-\d{2}-\d{2}$")
