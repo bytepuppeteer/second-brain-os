@@ -1,7 +1,11 @@
 # Changelog
 
 ## Unreleased
+Added
+- `vault-template/.stignore-shared` + `.stignore`: Syncthing ignore rules (no `.git`, AI raw logs or workspace files on phones); `ADR-0005`; README 모바일 section (Syncthing, Remote Control).
+
 Fixes
+- `check_vault.py` skips `90_System/logs` (cost reports are Markdown without frontmatter).
 - `AGENTS.md`, `/weekly-review`: run shell commands from the vault root without `cd`; Claude Code blocks compound `cd` commands with relative reads when Read deny rules exist.
 
 ## 0.6.0 — 2026-12-13 (work log + weekly review)

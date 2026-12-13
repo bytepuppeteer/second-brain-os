@@ -1,0 +1,22 @@
+// Syncthing 무시 목록 (모든 기기 공통, ADR-0005)
+// 노트북은 .stignore가 이 파일을 불러오고, 폰·태블릿은 같은 내용을 Syncthing 화면에 붙여넣는다.
+
+// 옵시디언 작업 화면 상태 (기기마다 다름)
+/.obsidian/workspace
+/.obsidian/workspace.json
+/.obsidian/workspace-mobile.json
+/.obsidian/graph.json
+/.trash
+
+// Git은 노트북에서만 (기기끼리 .git을 동기화하면 저장소가 깨질 수 있음)
+/.git
+
+// 노트북 전용: AI 로그 원본·리포트, 기기별 AI 설정, 파이썬 캐시
+/90_System/logs
+/.claude/settings.local.json
+(?d)__pycache__
+
+// 시스템 임시 파일
+(?d).DS_Store
+(?d)Thumbs.db
+(?d)*.tmp

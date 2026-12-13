@@ -15,7 +15,7 @@
 
 - 규칙의 정본: `90_System/ontology.md` (노트 종류 10개, 공통 필수 속성 2개)
 - 템플릿 8개: `90_System/templates/` (옵시디언 기본 '템플릿' 기능만 사용, 커뮤니티 플러그인 없음)
-- 설계 이유: `90_System/decisions/` (ADR-0001 볼트 구조, ADR-0003 LLM Wiki 운영, ADR-0004 작업 기록과 주간 회고)
+- 설계 이유: `90_System/decisions/` (ADR-0001 볼트 구조, ADR-0003 LLM Wiki 운영, ADR-0004 작업 기록과 주간 회고, ADR-0005 모바일 동기화와 원격 AI)
 
 ## LLM Wiki 명령 (Claude Code)
 | 명령 | 하는 일 |
@@ -28,6 +28,12 @@
 - Claude Code 훅이 AI 작업을 `90_System/logs/`에 자동 기록합니다(프롬프트는 길이만, 파일 내용 없음, 비밀값 가림). 로그 원본은 `.gitignore`로 Git에서 빠집니다.
 - `/weekly-review [YYYY-Www]`: 일일 노트·위키 기록·커밋·AI 로그를 모아 `50_Journal/weekly/`에 회고 초안을 씁니다. 숫자는 `python 90_System/scripts/weekly_stats.py`, 비용은 `python 90_System/tools/report/cost_report.py --days 7`(가격은 `90_System/agentkit/pricing.json`에 채움).
 - Windows에서 `python3` 명령이 없으면 `.claude/settings.json`의 hooks 명령을 `python`으로 바꿉니다.
+
+## 모바일 (Syncthing + Remote Control)
+1. 컴퓨터의 Syncthing에서 볼트 폴더를 추가합니다. `.stignore`가 `.stignore-shared`를 불러오므로 `.git`, AI 로그 원본, 작업 화면 파일은 보내지 않습니다. 파일 버전 관리(휴지통 방식)를 켜 둡니다.
+2. 폰·태블릿 Syncthing에서 공유를 수락하고 폴더 경로를 정한 뒤, `.stignore-shared`의 내용을 무시 목록에 붙여넣습니다(받기 전에는 파일이 없으므로).
+3. Obsidian 모바일에서 그 폴더를 볼트로 엽니다. Git 커밋은 컴퓨터에서만 합니다.
+4. 모바일 AI: 컴퓨터의 Claude Code 세션에서 `/remote-control` → 폰 Claude 앱의 Code에서 세션을 고릅니다. 컴퓨터가 켜져 있어야 합니다.
 
 검사 스크립트(Python 3.9+, 표준 라이브러리만): `python 90_System/scripts/check_vault.py`(온톨로지 규칙), `python 90_System/scripts/wiki_lint.py`(위키 구조).
 
