@@ -3,10 +3,10 @@ type: decision
 status: accepted
 created: 2026-12-13
 description: "볼트의 노트 종류(type), 속성, 관계, 허용값의 정본. 바꿀 때는 version을 올리고 변경 이력에 이유를 적는다."
-version: 1.0.0
+version: 1.1.0
 ---
 
-# 온톨로지 v1.0.0
+# 온톨로지 v1.1.0
 
 이 파일이 속성 규칙의 **정본**입니다. 템플릿, AI 규칙, 검사 스크립트가 이 파일과 다르면 이 파일이 맞습니다.
 
@@ -38,8 +38,9 @@ version: 1.0.0
 | `daily` | 일일 기록 | `50_Journal/daily` | - | daily |
 | `weekly` | 주간 회고 | `50_Journal/weekly` | - | (7단계에서 추가) |
 | `decision` | 결정 기록(ADR), 시스템 규칙 문서 | `90_System/decisions` | `status` | decision |
+| `prompt` | 다시 쓰는 프롬프트 원본 | `90_System/prompts` | - | - |
 
-종류별 선택 속성: `source`는 `creator`(저자·강사), `url` / `project`는 `due` / `content`는 `medium` / `daily`는 습관 체크박스 9개(`english` `math` `writing` `reading` `workout` `breathing` `meditation` `vocalization` `subconscious`) / `decision`은 `door`(`one-way`·`two-way`), `review_by`.
+종류별 선택 속성: `source`는 `creator`(저자·강사), `url`, 도서는 `title` `published` `coverUrl` `rating` / `project`는 `due` / `content`는 `medium` / `daily`는 습관 체크박스 9개(`english` `math` `writing` `reading` `workout` `breathing` `meditation` `vocalization` `subconscious`) / `decision`은 `door`(`one-way`·`two-way`), `review_by`.
 
 ## 3. 허용값 (통제 어휘)
 
@@ -47,7 +48,7 @@ version: 1.0.0
 |---|---|
 | `status` (decision 외) | `idea` → `draft` → `active` → `done` → `archived` |
 | `status` (decision) | `proposed` / `accepted` / `superseded` |
-| `medium` (source) | `lecture` / `book` / `article` / `video` / `paper` / `web` |
+| `medium` (source) | `lecture` / `book` / `article` / `video` / `paper` / `web` / `report`(조사 보고서) / `mixed`(출처가 여럿이거나 불명) |
 | `medium` (content) | `chapter` / `script` / `post` / `resume` / `page` |
 | `author` | `me` / `ai` / `mixed` |
 
@@ -75,3 +76,4 @@ version: 1.0.0
 
 ## 변경 이력
 - 1.0.0 (2026-12-13): 최초 작성. 기존 볼트의 `uid`, `updated`는 폐지(이름·Git 이력으로 대체).
+- 1.1.0 (2026-12-13): 기존 볼트 이전에 맞춰 type `prompt`, medium `report`·`mixed`, 도서 선택 속성 추가 (ADR-0002).

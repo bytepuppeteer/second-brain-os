@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.4.2 — 2026-12-13 (ontology 1.1.0)
+Changed
+- `vault-template/90_System/ontology.md` 1.1.0: type `prompt` (`90_System/prompts`), source media `report` and `mixed`, optional book properties (`title`, `published`, `coverUrl`, `rating`).
+
 ## 0.4.1 — 2026-12-13 (Windows line endings)
 Fixes
 - `agentkit.py build` wrote generated files with CRLF on Windows, so `check` reported 30 false drifts. All writes now go through `write_lf()` (UTF-8, LF on every OS; Python 3.9 compatible).
